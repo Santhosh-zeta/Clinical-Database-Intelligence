@@ -4,7 +4,7 @@
   "description": "Data simulator for Clinical Decision Support System",
   "main": "index.js",
   "scripts": {
-    "start": "node init && node index.js",
+    "start": "node index.js",
     "seed": "node seed.js",
     "simulate": "node simulate.js",
     "fleet": "node ambulance_sim.js"
