@@ -1,5 +1,5 @@
 import { Badge } from '@/components/ui/badge';
-import type { AlertSeverity, AlertStatus, EwsCategory } from '@/lib/types';
+import type { AlertSeverity, EwsCategory } from '@/lib/types';
 import { cn, titleCase } from '@/lib/utils';
 
 const EWS_TONE: Record<EwsCategory, 'success' | 'warning' | 'danger' | 'info'> = {

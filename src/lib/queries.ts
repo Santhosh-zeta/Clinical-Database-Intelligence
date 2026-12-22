@@ -8,9 +8,19 @@ import type { DashboardStats } from '@/lib/types';
 import { errorMessage } from '@/lib/utils';
 
 /** Throw PostgREST errors so react-query treats them as failures. */
-export function unwrap<T>({ data, error }: { data: T | null; error: { message: string } | null }): T {
-  if (error) throw new Error(error.message);
-  return data as T;
+type PgError = { message: string };
+/** The `data` type of a successful PostgREST response (works for strict unions and loose shapes). */
+type OkData<R> = R extends { error: null; data: infer D }
+  ? D
+  : R extends { error: infer E; data: infer D }
+    ? null extends E
+      ? D
+      : never
+    : never;
+
+export function unwrap<R extends { data: unknown; error: PgError | null }>(res: R): OkData<R> {
+  if (res.error) throw new Error(res.error.message);
+  return res.data as OkData<R>;
 }
 
 /** Mutation with toast feedback + cache invalidation. */

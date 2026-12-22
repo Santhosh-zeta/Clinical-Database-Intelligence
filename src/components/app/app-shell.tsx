@@ -48,7 +48,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen bg-background">
-      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 border-r border-border bg-sidebar lg:flex lg:flex-col">
+      <aside className="no-print sticky top-0 hidden h-screen w-60 shrink-0 border-r border-border bg-sidebar lg:flex lg:flex-col">
         <Sidebar />
       </aside>
 

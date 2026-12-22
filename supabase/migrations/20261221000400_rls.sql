@@ -299,3 +299,8 @@ begin
       public.alerts, public.vitals, public.notifications, public.admissions, public.beds, public.ambulances, public.lab_orders;
   end if;
 end $$;
+
+-- Patients may see the bed label of their own stay (portal admission card).
+create policy "patients read the bed of their stay" on public.beds
+  for select to authenticated using (
+    exists (select 1 from public.admissions a where a.bed_id = beds.id and a.status = 'active' and public.is_my_patient(a.patient_id)));
