@@ -30,7 +30,7 @@ export function SignupForm() {
       email,
       password,
       options: {
-        data: { full_name: String(form.get('name')).trim() },
+        data: { full_name: String(form.get('name')).trim(), app: 'intellicare' },
         emailRedirectTo: `${window.location.origin}/auth/callback?next=/onboarding`,
       },
     });

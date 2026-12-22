@@ -16,7 +16,7 @@ if (!/127\.0\.0\.1|localhost/.test(url)) {
   process.exit(1);
 }
 
-const admin = createClient(url, service, { auth: { persistSession: false } });
+const admin = createClient(url, service, { auth: { persistSession: false }, db: { schema: 'intellicare' } });
 const stamp = Date.now();
 let passed = 0;
 async function test(name, fn) {
@@ -30,12 +30,12 @@ async function test(name, fn) {
   }
 }
 
-async function userClient(label) {
+async function userClient(label, app = 'intellicare') {
   const email = `${label}-${stamp}@example.test`;
   const password = `Pw-${stamp}-${label}!`;
-  const { error } = await admin.auth.admin.createUser({ email, password, email_confirm: true, user_metadata: { full_name: label } });
+  const { error } = await admin.auth.admin.createUser({ email, password, email_confirm: true, user_metadata: { full_name: label, app } });
   if (error) throw error;
-  const c = createClient(url, anon, { auth: { persistSession: false } });
+  const c = createClient(url, anon, { auth: { persistSession: false }, db: { schema: 'intellicare' } });
   const { data, error: e2 } = await c.auth.signInWithPassword({ email, password });
   if (e2) throw e2;
   return { client: c, id: data.user.id, email };
@@ -234,9 +234,28 @@ await test('last admin cannot be demoted; audit log is admin-only', async () => 
 });
 
 await test('anon key alone reads nothing', async () => {
-  const c = createClient(url, anon, { auth: { persistSession: false } });
+  const c = createClient(url, anon, { auth: { persistSession: false }, db: { schema: 'intellicare' } });
   const r = await c.from('patients').select('id').limit(1);
   assert.ok(r.error || r.data.length === 0);
+});
+
+await test('shared sign-in: another app\'s user gets a profile only once they use IntelliCare', async () => {
+  const other = await userClient('otherapp', 'mavira');
+  const before = must(await admin.from('profiles').select('id').eq('id', other.id));
+  assert.equal(before.length, 0);
+  must(await other.client.rpc('accept_invitations'));
+  const after = must(await admin.from('profiles').select('full_name').eq('id', other.id).single());
+  assert.equal(after.full_name, 'otherapp');
+  const org = must(await other.client.rpc('create_organization', { p_name: 'Other App Clinic' }));
+  assert.ok(org);
+});
+
+await test('Data API serves the intellicare schema and its health check', async () => {
+  const c = createClient(url, anon, { auth: { persistSession: false }, db: { schema: 'intellicare' } });
+  assert.equal(must(await c.rpc('health')), 'ok');
+  const pub = createClient(url, anon, { auth: { persistSession: false } });
+  const r = await pub.from('patients').select('id').limit(1);
+  assert.ok(r.error, 'nothing of IntelliCare should be in the public schema');
 });
 
 console.log(`\n${passed} passed${process.exitCode ? ', some failed' : ''}`);

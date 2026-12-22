@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { getSupabase } from '@/lib/supabase/client';
+import { DB_SCHEMA } from '@/lib/env';
 
 type Event = 'INSERT' | 'UPDATE' | 'DELETE' | '*';
 
@@ -27,7 +28,7 @@ export function useRealtime(
       .channel(`rt:${table}:${filter}:${Math.random().toString(36).slice(2, 8)}`)
       .on(
         'postgres_changes' as never,
-        { event, schema: 'public', table, filter },
+        { event, schema: DB_SCHEMA, table, filter },
         (payload: { eventType: string; new: Record<string, unknown>; old: Record<string, unknown> }) => cb.current(payload),
       )
       .subscribe();

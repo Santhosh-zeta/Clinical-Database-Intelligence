@@ -1,9 +1,9 @@
 import type { Database } from './supabase/database.types';
 
-type Tables = Database['public']['Tables'];
+type Tables = Database['intellicare']['Tables'];
 export type Row<T extends keyof Tables> = Tables[T]['Row'];
 export type Insert<T extends keyof Tables> = Tables[T]['Insert'];
-export type Enum<T extends keyof Database['public']['Enums']> = Database['public']['Enums'][T];
+export type Enum<T extends keyof Database['intellicare']['Enums']> = Database['intellicare']['Enums'][T];
 
 export type AppRole = Enum<'app_role'>;
 export type EwsCategory = Enum<'ews_category'>;

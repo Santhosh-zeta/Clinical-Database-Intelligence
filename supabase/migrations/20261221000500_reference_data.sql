@@ -1,6 +1,6 @@
 -- IntelliCare — shared reference catalogs (organization_id is null => visible to every tenant).
 
-insert into public.medications (name, generic_name, category, form, unit_price) values
+insert into intellicare.medications (name, generic_name, category, form, unit_price) values
   ('Paracetamol 500mg', 'Acetaminophen', 'Analgesic', 'tablet', 2),
   ('Amoxicillin 500mg', 'Amoxicillin', 'Antibiotic', 'capsule', 8),
   ('Ceftriaxone 1g', 'Ceftriaxone', 'Antibiotic', 'injection', 95),
@@ -28,7 +28,7 @@ insert into public.medications (name, generic_name, category, form, unit_price) 
   ('Levothyroxine 50mcg', 'Levothyroxine', 'Thyroid', 'tablet', 2);
 
 -- drug_a < drug_b is enforced, so normalise each pair with least/greatest.
-insert into public.drug_interactions (drug_a, drug_b, severity, description)
+insert into intellicare.drug_interactions (drug_a, drug_b, severity, description)
 select least(a.id, b.id), greatest(a.id, b.id), x.severity, x.description
 from (values
   ('Aspirin 75mg', 'Heparin 5000 IU', 'major', 'Concurrent use markedly increases bleeding risk.'),
@@ -43,10 +43,10 @@ from (values
   ('Ibuprofen 400mg', 'Furosemide 40mg', 'moderate', 'NSAIDs reduce diuretic effect and may impair renal function.'),
   ('Morphine 10mg', 'Ondansetron 4mg', 'minor', 'Monitor QT interval in at-risk patients.')
 ) as x(a_name, b_name, severity, description)
-join public.medications a on a.name = x.a_name and a.organization_id is null
-join public.medications b on b.name = x.b_name and b.organization_id is null;
+join intellicare.medications a on a.name = x.a_name and a.organization_id is null
+join intellicare.medications b on b.name = x.b_name and b.organization_id is null;
 
-insert into public.medication_suggestions (diagnosis_keyword, medication_id, dose, frequency, route, priority)
+insert into intellicare.medication_suggestions (diagnosis_keyword, medication_id, dose, frequency, route, priority)
 select x.kw, m.id, x.dose, x.freq, x.route, x.priority
 from (values
   ('hypertension', 'Amlodipine 5mg', '5 mg', 'OD', 'oral', 1),
@@ -70,9 +70,9 @@ from (values
   ('gastritis', 'Omeprazole 20mg', '20 mg', 'OD', 'oral', 1),
   ('dvt prophylaxis', 'Enoxaparin 40mg', '40 mg', 'OD', 'SC', 1)
 ) as x(kw, med, dose, freq, route, priority)
-join public.medications m on m.name = x.med and m.organization_id is null;
+join intellicare.medications m on m.name = x.med and m.organization_id is null;
 
-insert into public.lab_tests (name, category, unit, reference_range, price, turnaround_hours) values
+insert into intellicare.lab_tests (name, category, unit, reference_range, price, turnaround_hours) values
   ('Complete Blood Count', 'Haematology', null, 'See parameters', 350, 4),
   ('Basic Metabolic Panel', 'Biochemistry', null, 'See parameters', 600, 6),
   ('Liver Function Test', 'Biochemistry', null, 'See parameters', 750, 8),

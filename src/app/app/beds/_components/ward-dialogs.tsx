@@ -14,7 +14,7 @@ import { Field, Input, Select } from '@/components/ui/input';
 import { Switch } from '@/components/ui/misc';
 
 type WardType = Enum<'ward_type'>;
-export const WARD_TYPES = Constants.public.Enums.ward_type;
+export const WARD_TYPES = Constants.intellicare.Enums.ward_type;
 const CRITICAL_CARE: WardType[] = ['icu', 'cardiac'];
 const INVALIDATE = [['wards'], ['beds'], ['dashboard']];
 

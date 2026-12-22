@@ -2,12 +2,13 @@ import 'server-only';
 import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
 import type { Database } from './database.types';
-import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/env';
+import { DB_SCHEMA, SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/env';
 
 /** Supabase client bound to the signed-in user's cookies (RLS applies). */
 export async function getServerSupabase() {
   const cookieStore = await cookies();
-  return createServerClient<Database>(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  return createServerClient<Database, typeof DB_SCHEMA>(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    db: { schema: DB_SCHEMA },
     cookies: {
       getAll: () => cookieStore.getAll(),
       setAll: (toSet) => {

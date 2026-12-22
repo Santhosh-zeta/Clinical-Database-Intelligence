@@ -3,36 +3,18 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 
 export type Database = {
   
-  "graphql_public": {
-          Tables: {
-            [_ in never]: never
-          }
-          Views: {
-            [_ in never]: never
-          }
-          Functions: {
-            "graphql":
-{ Args: { "extensions"?: Json,"operationName"?: string,"query"?: string,"variables"?: Json }; Returns: Json
-                           }
-          }
-          Enums: {
-            [_ in never]: never
-          }
-          CompositeTypes: {
-            [_ in never]: never
-          }
-        },"public": {
+  "intellicare": {
           Tables: {
             "admissions": {
                   Row: {
-                    "admitted_at": string,"attending_id": string | null,"bed_id": string | null,"created_at": string,"created_by": string | null,"diagnosis": string | null,"discharge_summary": string | null,"discharged_at": string | null,"id": string,"last_vitals_at": string | null,"latest_ews_category": Database["public"]['Enums']["ews_category"] | null,"latest_ews_score": number | null,"notes": string | null,"organization_id": string,"patient_id": string,"reason": string | null,"status": Database["public"]['Enums']["admission_status"],"updated_at": string,"ward_id": string | null
+                    "admitted_at": string,"attending_id": string | null,"bed_id": string | null,"created_at": string,"created_by": string | null,"diagnosis": string | null,"discharge_summary": string | null,"discharged_at": string | null,"id": string,"last_vitals_at": string | null,"latest_ews_category": Database["intellicare"]['Enums']["ews_category"] | null,"latest_ews_score": number | null,"notes": string | null,"organization_id": string,"patient_id": string,"reason": string | null,"status": Database["intellicare"]['Enums']["admission_status"],"updated_at": string,"ward_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "admitted_at"?: string,"attending_id"?: string | null,"bed_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"diagnosis"?: string | null,"discharge_summary"?: string | null,"discharged_at"?: string | null,"id"?: string,"last_vitals_at"?: string | null,"latest_ews_category"?: Database["public"]['Enums']["ews_category"] | null,"latest_ews_score"?: number | null,"notes"?: string | null,"organization_id": string,"patient_id": string,"reason"?: string | null,"status"?: Database["public"]['Enums']["admission_status"],"updated_at"?: string,"ward_id"?: string | null
+                    "admitted_at"?: string,"attending_id"?: string | null,"bed_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"diagnosis"?: string | null,"discharge_summary"?: string | null,"discharged_at"?: string | null,"id"?: string,"last_vitals_at"?: string | null,"latest_ews_category"?: Database["intellicare"]['Enums']["ews_category"] | null,"latest_ews_score"?: number | null,"notes"?: string | null,"organization_id": string,"patient_id": string,"reason"?: string | null,"status"?: Database["intellicare"]['Enums']["admission_status"],"updated_at"?: string,"ward_id"?: string | null
                   }
                   Update: {
-                    "admitted_at"?: string,"attending_id"?: string | null,"bed_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"diagnosis"?: string | null,"discharge_summary"?: string | null,"discharged_at"?: string | null,"id"?: string,"last_vitals_at"?: string | null,"latest_ews_category"?: Database["public"]['Enums']["ews_category"] | null,"latest_ews_score"?: number | null,"notes"?: string | null,"organization_id"?: string,"patient_id"?: string,"reason"?: string | null,"status"?: Database["public"]['Enums']["admission_status"],"updated_at"?: string,"ward_id"?: string | null
+                    "admitted_at"?: string,"attending_id"?: string | null,"bed_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"diagnosis"?: string | null,"discharge_summary"?: string | null,"discharged_at"?: string | null,"id"?: string,"last_vitals_at"?: string | null,"latest_ews_category"?: Database["intellicare"]['Enums']["ews_category"] | null,"latest_ews_score"?: number | null,"notes"?: string | null,"organization_id"?: string,"patient_id"?: string,"reason"?: string | null,"status"?: Database["intellicare"]['Enums']["admission_status"],"updated_at"?: string,"ward_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -75,14 +57,14 @@ isOneToOne: false
                   ]
                 },"alerts": {
                   Row: {
-                    "acknowledged_at": string | null,"acknowledged_by": string | null,"admission_id": string | null,"alert_type": Database["public"]['Enums']["alert_type"],"id": string,"message": string,"metadata": NonNullable<Json>,"organization_id": string,"patient_id": string | null,"resolution_note": string | null,"resolved_at": string | null,"resolved_by": string | null,"response_deadline": string | null,"severity": Database["public"]['Enums']["alert_severity"],"status": Database["public"]['Enums']["alert_status"],"title": string,"triggered_at": string
+                    "acknowledged_at": string | null,"acknowledged_by": string | null,"admission_id": string | null,"alert_type": Database["intellicare"]['Enums']["alert_type"],"id": string,"message": string,"metadata": NonNullable<Json>,"organization_id": string,"patient_id": string | null,"resolution_note": string | null,"resolved_at": string | null,"resolved_by": string | null,"response_deadline": string | null,"severity": Database["intellicare"]['Enums']["alert_severity"],"status": Database["intellicare"]['Enums']["alert_status"],"title": string,"triggered_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "acknowledged_at"?: string | null,"acknowledged_by"?: string | null,"admission_id"?: string | null,"alert_type": Database["public"]['Enums']["alert_type"],"id"?: string,"message": string,"metadata"?: NonNullable<Json>,"organization_id": string,"patient_id"?: string | null,"resolution_note"?: string | null,"resolved_at"?: string | null,"resolved_by"?: string | null,"response_deadline"?: string | null,"severity"?: Database["public"]['Enums']["alert_severity"],"status"?: Database["public"]['Enums']["alert_status"],"title": string,"triggered_at"?: string
+                    "acknowledged_at"?: string | null,"acknowledged_by"?: string | null,"admission_id"?: string | null,"alert_type": Database["intellicare"]['Enums']["alert_type"],"id"?: string,"message": string,"metadata"?: NonNullable<Json>,"organization_id": string,"patient_id"?: string | null,"resolution_note"?: string | null,"resolved_at"?: string | null,"resolved_by"?: string | null,"response_deadline"?: string | null,"severity"?: Database["intellicare"]['Enums']["alert_severity"],"status"?: Database["intellicare"]['Enums']["alert_status"],"title": string,"triggered_at"?: string
                   }
                   Update: {
-                    "acknowledged_at"?: string | null,"acknowledged_by"?: string | null,"admission_id"?: string | null,"alert_type"?: Database["public"]['Enums']["alert_type"],"id"?: string,"message"?: string,"metadata"?: NonNullable<Json>,"organization_id"?: string,"patient_id"?: string | null,"resolution_note"?: string | null,"resolved_at"?: string | null,"resolved_by"?: string | null,"response_deadline"?: string | null,"severity"?: Database["public"]['Enums']["alert_severity"],"status"?: Database["public"]['Enums']["alert_status"],"title"?: string,"triggered_at"?: string
+                    "acknowledged_at"?: string | null,"acknowledged_by"?: string | null,"admission_id"?: string | null,"alert_type"?: Database["intellicare"]['Enums']["alert_type"],"id"?: string,"message"?: string,"metadata"?: NonNullable<Json>,"organization_id"?: string,"patient_id"?: string | null,"resolution_note"?: string | null,"resolved_at"?: string | null,"resolved_by"?: string | null,"response_deadline"?: string | null,"severity"?: Database["intellicare"]['Enums']["alert_severity"],"status"?: Database["intellicare"]['Enums']["alert_status"],"title"?: string,"triggered_at"?: string
                   }
                   Relationships: [
                     {
@@ -203,14 +185,14 @@ isOneToOne: false
                   ]
                 },"beds": {
                   Row: {
-                    "created_at": string,"id": string,"is_icu": boolean,"label": string,"organization_id": string,"status": Database["public"]['Enums']["bed_status"],"updated_at": string,"ward_id": string
+                    "created_at": string,"id": string,"is_icu": boolean,"label": string,"organization_id": string,"status": Database["intellicare"]['Enums']["bed_status"],"updated_at": string,"ward_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"id"?: string,"is_icu"?: boolean,"label": string,"organization_id": string,"status"?: Database["public"]['Enums']["bed_status"],"updated_at"?: string,"ward_id": string
+                    "created_at"?: string,"id"?: string,"is_icu"?: boolean,"label": string,"organization_id": string,"status"?: Database["intellicare"]['Enums']["bed_status"],"updated_at"?: string,"ward_id": string
                   }
                   Update: {
-                    "created_at"?: string,"id"?: string,"is_icu"?: boolean,"label"?: string,"organization_id"?: string,"status"?: Database["public"]['Enums']["bed_status"],"updated_at"?: string,"ward_id"?: string
+                    "created_at"?: string,"id"?: string,"is_icu"?: boolean,"label"?: string,"organization_id"?: string,"status"?: Database["intellicare"]['Enums']["bed_status"],"updated_at"?: string,"ward_id"?: string
                   }
                   Relationships: [
                     {
@@ -357,14 +339,14 @@ isOneToOne: false
                   ]
                 },"ews_scores": {
                   Row: {
-                    "admission_id": string,"bp_score": number,"calculated_at": string,"category": Database["public"]['Enums']["ews_category"],"consciousness_score": number,"hr_score": number,"id": number,"organization_id": string,"oxygen_score": number,"patient_id": string,"rr_score": number,"spo2_score": number,"temp_score": number,"total_score": number,"vitals_id": number | null
+                    "admission_id": string,"bp_score": number,"calculated_at": string,"category": Database["intellicare"]['Enums']["ews_category"],"consciousness_score": number,"hr_score": number,"id": number,"organization_id": string,"oxygen_score": number,"patient_id": string,"rr_score": number,"spo2_score": number,"temp_score": number,"total_score": number,"vitals_id": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "admission_id": string,"bp_score"?: number,"calculated_at"?: string,"category": Database["public"]['Enums']["ews_category"],"consciousness_score"?: number,"hr_score"?: number,"id"?: never,"organization_id": string,"oxygen_score"?: number,"patient_id": string,"rr_score"?: number,"spo2_score"?: number,"temp_score"?: number,"total_score": number,"vitals_id"?: number | null
+                    "admission_id": string,"bp_score"?: number,"calculated_at"?: string,"category": Database["intellicare"]['Enums']["ews_category"],"consciousness_score"?: number,"hr_score"?: number,"id"?: never,"organization_id": string,"oxygen_score"?: number,"patient_id": string,"rr_score"?: number,"spo2_score"?: number,"temp_score"?: number,"total_score": number,"vitals_id"?: number | null
                   }
                   Update: {
-                    "admission_id"?: string,"bp_score"?: number,"calculated_at"?: string,"category"?: Database["public"]['Enums']["ews_category"],"consciousness_score"?: number,"hr_score"?: number,"id"?: never,"organization_id"?: string,"oxygen_score"?: number,"patient_id"?: string,"rr_score"?: number,"spo2_score"?: number,"temp_score"?: number,"total_score"?: number,"vitals_id"?: number | null
+                    "admission_id"?: string,"bp_score"?: number,"calculated_at"?: string,"category"?: Database["intellicare"]['Enums']["ews_category"],"consciousness_score"?: number,"hr_score"?: number,"id"?: never,"organization_id"?: string,"oxygen_score"?: number,"patient_id"?: string,"rr_score"?: number,"spo2_score"?: number,"temp_score"?: number,"total_score"?: number,"vitals_id"?: number | null
                   }
                   Relationships: [
                     {
@@ -427,14 +409,14 @@ isOneToOne: false
                   ]
                 },"invitations": {
                   Row: {
-                    "accepted_at": string | null,"created_at": string,"email": string,"expires_at": string,"id": string,"invited_by": string | null,"organization_id": string,"patient_id": string | null,"role": Database["public"]['Enums']["app_role"],"title": string | null
+                    "accepted_at": string | null,"created_at": string,"email": string,"expires_at": string,"id": string,"invited_by": string | null,"organization_id": string,"patient_id": string | null,"role": Database["intellicare"]['Enums']["app_role"],"title": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "accepted_at"?: string | null,"created_at"?: string,"email": string,"expires_at"?: string,"id"?: string,"invited_by"?: string | null,"organization_id": string,"patient_id"?: string | null,"role": Database["public"]['Enums']["app_role"],"title"?: string | null
+                    "accepted_at"?: string | null,"created_at"?: string,"email": string,"expires_at"?: string,"id"?: string,"invited_by"?: string | null,"organization_id": string,"patient_id"?: string | null,"role": Database["intellicare"]['Enums']["app_role"],"title"?: string | null
                   }
                   Update: {
-                    "accepted_at"?: string | null,"created_at"?: string,"email"?: string,"expires_at"?: string,"id"?: string,"invited_by"?: string | null,"organization_id"?: string,"patient_id"?: string | null,"role"?: Database["public"]['Enums']["app_role"],"title"?: string | null
+                    "accepted_at"?: string | null,"created_at"?: string,"email"?: string,"expires_at"?: string,"id"?: string,"invited_by"?: string | null,"organization_id"?: string,"patient_id"?: string | null,"role"?: Database["intellicare"]['Enums']["app_role"],"title"?: string | null
                   }
                   Relationships: [
                     {
@@ -697,14 +679,14 @@ isOneToOne: false
                   ]
                 },"memberships": {
                   Row: {
-                    "created_at": string,"department_id": string | null,"id": string,"is_active": boolean,"organization_id": string,"role": Database["public"]['Enums']["app_role"],"title": string | null,"updated_at": string,"user_id": string
+                    "created_at": string,"department_id": string | null,"id": string,"is_active": boolean,"organization_id": string,"role": Database["intellicare"]['Enums']["app_role"],"title": string | null,"updated_at": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"department_id"?: string | null,"id"?: string,"is_active"?: boolean,"organization_id": string,"role": Database["public"]['Enums']["app_role"],"title"?: string | null,"updated_at"?: string,"user_id": string
+                    "created_at"?: string,"department_id"?: string | null,"id"?: string,"is_active"?: boolean,"organization_id": string,"role": Database["intellicare"]['Enums']["app_role"],"title"?: string | null,"updated_at"?: string,"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"department_id"?: string | null,"id"?: string,"is_active"?: boolean,"organization_id"?: string,"role"?: Database["public"]['Enums']["app_role"],"title"?: string | null,"updated_at"?: string,"user_id"?: string
+                    "created_at"?: string,"department_id"?: string | null,"id"?: string,"is_active"?: boolean,"organization_id"?: string,"role"?: Database["intellicare"]['Enums']["app_role"],"title"?: string | null,"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -775,14 +757,14 @@ isOneToOne: true
                   ]
                 },"organizations": {
                   Row: {
-                    "created_at": string,"created_by": string | null,"id": string,"logo_url": string | null,"name": string,"plan": Database["public"]['Enums']["org_plan"],"slug": string,"timezone": string,"type": Database["public"]['Enums']["org_type"],"updated_at": string
+                    "created_at": string,"created_by": string | null,"id": string,"logo_url": string | null,"name": string,"plan": Database["intellicare"]['Enums']["org_plan"],"slug": string,"timezone": string,"type": Database["intellicare"]['Enums']["org_type"],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"logo_url"?: string | null,"name": string,"plan"?: Database["public"]['Enums']["org_plan"],"slug": string,"timezone"?: string,"type"?: Database["public"]['Enums']["org_type"],"updated_at"?: string
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"logo_url"?: string | null,"name": string,"plan"?: Database["intellicare"]['Enums']["org_plan"],"slug": string,"timezone"?: string,"type"?: Database["intellicare"]['Enums']["org_type"],"updated_at"?: string
                   }
                   Update: {
-                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"logo_url"?: string | null,"name"?: string,"plan"?: Database["public"]['Enums']["org_plan"],"slug"?: string,"timezone"?: string,"type"?: Database["public"]['Enums']["org_type"],"updated_at"?: string
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"logo_url"?: string | null,"name"?: string,"plan"?: Database["intellicare"]['Enums']["org_plan"],"slug"?: string,"timezone"?: string,"type"?: Database["intellicare"]['Enums']["org_type"],"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -827,14 +809,14 @@ isOneToOne: false
                   ]
                 },"patients": {
                   Row: {
-                    "address": string | null,"allergies": string | null,"blood_group": string | null,"chronic_conditions": string | null,"created_at": string,"created_by": string | null,"date_of_birth": string,"email": string | null,"emergency_contact": string | null,"full_name": string,"gender": Database["public"]['Enums']["gender"],"id": string,"mrn": string,"organization_id": string,"phone": string | null,"updated_at": string,"user_id": string | null
+                    "address": string | null,"allergies": string | null,"blood_group": string | null,"chronic_conditions": string | null,"created_at": string,"created_by": string | null,"date_of_birth": string,"email": string | null,"emergency_contact": string | null,"full_name": string,"gender": Database["intellicare"]['Enums']["gender"],"id": string,"mrn": string,"organization_id": string,"phone": string | null,"updated_at": string,"user_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "address"?: string | null,"allergies"?: string | null,"blood_group"?: string | null,"chronic_conditions"?: string | null,"created_at"?: string,"created_by"?: string | null,"date_of_birth": string,"email"?: string | null,"emergency_contact"?: string | null,"full_name": string,"gender": Database["public"]['Enums']["gender"],"id"?: string,"mrn"?: string,"organization_id": string,"phone"?: string | null,"updated_at"?: string,"user_id"?: string | null
+                    "address"?: string | null,"allergies"?: string | null,"blood_group"?: string | null,"chronic_conditions"?: string | null,"created_at"?: string,"created_by"?: string | null,"date_of_birth": string,"email"?: string | null,"emergency_contact"?: string | null,"full_name": string,"gender": Database["intellicare"]['Enums']["gender"],"id"?: string,"mrn"?: string,"organization_id": string,"phone"?: string | null,"updated_at"?: string,"user_id"?: string | null
                   }
                   Update: {
-                    "address"?: string | null,"allergies"?: string | null,"blood_group"?: string | null,"chronic_conditions"?: string | null,"created_at"?: string,"created_by"?: string | null,"date_of_birth"?: string,"email"?: string | null,"emergency_contact"?: string | null,"full_name"?: string,"gender"?: Database["public"]['Enums']["gender"],"id"?: string,"mrn"?: string,"organization_id"?: string,"phone"?: string | null,"updated_at"?: string,"user_id"?: string | null
+                    "address"?: string | null,"allergies"?: string | null,"blood_group"?: string | null,"chronic_conditions"?: string | null,"created_at"?: string,"created_by"?: string | null,"date_of_birth"?: string,"email"?: string | null,"emergency_contact"?: string | null,"full_name"?: string,"gender"?: Database["intellicare"]['Enums']["gender"],"id"?: string,"mrn"?: string,"organization_id"?: string,"phone"?: string | null,"updated_at"?: string,"user_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -917,14 +899,14 @@ isOneToOne: false
                   ]
                 },"vitals": {
                   Row: {
-                    "admission_id": string,"blood_glucose": number | null,"consciousness": Database["public"]['Enums']["consciousness"],"diastolic_bp": number | null,"heart_rate": number | null,"id": number,"notes": string | null,"on_oxygen": boolean,"organization_id": string,"patient_id": string,"recorded_at": string,"recorded_by": string | null,"respiratory_rate": number | null,"source": string,"spo2": number | null,"systolic_bp": number | null,"temperature": number | null
+                    "admission_id": string,"blood_glucose": number | null,"consciousness": Database["intellicare"]['Enums']["consciousness"],"diastolic_bp": number | null,"heart_rate": number | null,"id": number,"notes": string | null,"on_oxygen": boolean,"organization_id": string,"patient_id": string,"recorded_at": string,"recorded_by": string | null,"respiratory_rate": number | null,"source": string,"spo2": number | null,"systolic_bp": number | null,"temperature": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "admission_id": string,"blood_glucose"?: number | null,"consciousness"?: Database["public"]['Enums']["consciousness"],"diastolic_bp"?: number | null,"heart_rate"?: number | null,"id"?: never,"notes"?: string | null,"on_oxygen"?: boolean,"organization_id": string,"patient_id": string,"recorded_at"?: string,"recorded_by"?: string | null,"respiratory_rate"?: number | null,"source"?: string,"spo2"?: number | null,"systolic_bp"?: number | null,"temperature"?: number | null
+                    "admission_id": string,"blood_glucose"?: number | null,"consciousness"?: Database["intellicare"]['Enums']["consciousness"],"diastolic_bp"?: number | null,"heart_rate"?: number | null,"id"?: never,"notes"?: string | null,"on_oxygen"?: boolean,"organization_id": string,"patient_id": string,"recorded_at"?: string,"recorded_by"?: string | null,"respiratory_rate"?: number | null,"source"?: string,"spo2"?: number | null,"systolic_bp"?: number | null,"temperature"?: number | null
                   }
                   Update: {
-                    "admission_id"?: string,"blood_glucose"?: number | null,"consciousness"?: Database["public"]['Enums']["consciousness"],"diastolic_bp"?: number | null,"heart_rate"?: number | null,"id"?: never,"notes"?: string | null,"on_oxygen"?: boolean,"organization_id"?: string,"patient_id"?: string,"recorded_at"?: string,"recorded_by"?: string | null,"respiratory_rate"?: number | null,"source"?: string,"spo2"?: number | null,"systolic_bp"?: number | null,"temperature"?: number | null
+                    "admission_id"?: string,"blood_glucose"?: number | null,"consciousness"?: Database["intellicare"]['Enums']["consciousness"],"diastolic_bp"?: number | null,"heart_rate"?: number | null,"id"?: never,"notes"?: string | null,"on_oxygen"?: boolean,"organization_id"?: string,"patient_id"?: string,"recorded_at"?: string,"recorded_by"?: string | null,"respiratory_rate"?: number | null,"source"?: string,"spo2"?: number | null,"systolic_bp"?: number | null,"temperature"?: number | null
                   }
                   Relationships: [
                     {
@@ -955,14 +937,14 @@ isOneToOne: false
                   ]
                 },"wards": {
                   Row: {
-                    "created_at": string,"department_id": string | null,"floor": string | null,"id": string,"name": string,"organization_id": string,"price_per_day": number,"ward_type": Database["public"]['Enums']["ward_type"]
+                    "created_at": string,"department_id": string | null,"floor": string | null,"id": string,"name": string,"organization_id": string,"price_per_day": number,"ward_type": Database["intellicare"]['Enums']["ward_type"]
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"department_id"?: string | null,"floor"?: string | null,"id"?: string,"name": string,"organization_id": string,"price_per_day"?: number,"ward_type"?: Database["public"]['Enums']["ward_type"]
+                    "created_at"?: string,"department_id"?: string | null,"floor"?: string | null,"id"?: string,"name": string,"organization_id": string,"price_per_day"?: number,"ward_type"?: Database["intellicare"]['Enums']["ward_type"]
                   }
                   Update: {
-                    "created_at"?: string,"department_id"?: string | null,"floor"?: string | null,"id"?: string,"name"?: string,"organization_id"?: string,"price_per_day"?: number,"ward_type"?: Database["public"]['Enums']["ward_type"]
+                    "created_at"?: string,"department_id"?: string | null,"floor"?: string | null,"id"?: string,"name"?: string,"organization_id"?: string,"price_per_day"?: number,"ward_type"?: Database["intellicare"]['Enums']["ward_type"]
                   }
                   Relationships: [
                     {
@@ -1000,7 +982,7 @@ isOneToOne: false
             }[]
                            },
 "create_organization":
-{ Args: { "p_name": string,"p_type"?: Database["public"]['Enums']["org_type"] }; Returns: string
+{ Args: { "p_name": string,"p_type"?: Database["intellicare"]['Enums']["org_type"] }; Returns: string
                            },
 "dashboard_stats":
 { Args: { "p_org": string }; Returns: Json
@@ -1009,7 +991,10 @@ isOneToOne: false
 { Args: { "p_admission": string }; Returns: number
                            },
 "discharge_patient":
-{ Args: { "p_admission": string,"p_status"?: Database["public"]['Enums']["admission_status"],"p_summary"?: string }; Returns: string
+{ Args: { "p_admission": string,"p_status"?: Database["intellicare"]['Enums']["admission_status"],"p_summary"?: string }; Returns: string
+                           },
+"ensure_profile":
+{ Args: Record<PropertyKey, never>; Returns: undefined
                            },
 "escalate_overdue_alerts":
 { Args: { "p_org": string }; Returns: number
@@ -1018,7 +1003,10 @@ isOneToOne: false
 { Args: { "p_admission": string }; Returns: string
                            },
 "has_org_role":
-{ Args: { "org": string,"roles": (Database["public"]['Enums']["app_role"])[] }; Returns: boolean
+{ Args: { "org": string,"roles": (Database["intellicare"]['Enums']["app_role"])[] }; Returns: boolean
+                           },
+"health":
+{ Args: Record<PropertyKey, never>; Returns: string
                            },
 "is_clinician":
 { Args: { "org": string }; Returns: boolean
@@ -1040,11 +1028,11 @@ isOneToOne: false
                            },
 "my_pending_invitations":
 { Args: Record<PropertyKey, never>; Returns: {
-              "expires_at": string,"id": string,"organization_id": string,"organization_name": string,"role": Database["public"]['Enums']["app_role"]
+              "expires_at": string,"id": string,"organization_id": string,"organization_name": string,"role": Database["intellicare"]['Enums']["app_role"]
             }[]
                            },
 "news2_components":
-{ Args: { "consciousness": Database["public"]['Enums']["consciousness"],"hr": number,"on_oxygen": boolean,"rr": number,"sbp": number,"spo2": number,"temp": number }; Returns: {
+{ Args: { "consciousness": Database["intellicare"]['Enums']["consciousness"],"hr": number,"on_oxygen": boolean,"rr": number,"sbp": number,"spo2": number,"temp": number }; Returns: {
               "bp_score": number,"consciousness_score": number,"hr_score": number,"oxygen_score": number,"rr_score": number,"spo2_score": number,"temp_score": number
             }[]
                            },
@@ -1076,6 +1064,9 @@ isOneToOne: false
 "transfer_patient":
 { Args: { "p_admission": string,"p_bed": string }; Returns: undefined
                            },
+"upsert_profile_from_auth":
+{ Args: { "u": unknown }; Returns: undefined
+                           },
 "vitals_trend":
 { Args: { "p_admission": string,"p_window"?: number }; Returns: {
               "delta": number,"n": number,"r2": number,"slope": number,"vital": string
@@ -1093,7 +1084,7 @@ isOneToOne: false
 
 type DatabaseWithoutInternals = Omit<Database, '__InternalSupabase'>
 
-type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "intellicare">]
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
@@ -1197,11 +1188,7 @@ export type CompositeTypes<
   : never
 
 export const Constants = {
-  "graphql_public": {
-          Enums: {
-            
-          }
-        },"public": {
+  "intellicare": {
           Enums: {
             "admission_status": ["active", "discharged", "transferred", "deceased"],"alert_severity": ["low", "medium", "high", "critical"],"alert_status": ["active", "acknowledged", "escalated", "resolved"],"alert_type": ["EWS", "THRESHOLD", "TREND", "MANUAL"],"app_role": ["admin", "doctor", "nurse", "head_nurse", "lab_tech", "receptionist", "patient"],"bed_status": ["available", "occupied", "cleaning", "maintenance"],"consciousness": ["alert", "voice", "pain", "unresponsive", "new_confusion"],"ews_category": ["low", "medium", "high", "urgent"],"gender": ["male", "female", "other"],"org_plan": ["starter", "growth", "enterprise"],"org_type": ["hospital", "clinic", "diagnostic_center"],"ward_type": ["general", "icu", "surgical", "paediatric", "maternity", "emergency", "oncology", "cardiac"]
           }

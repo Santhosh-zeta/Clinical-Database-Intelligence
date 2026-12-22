@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "db:start": "supabase start",
     "db:reset": "supabase db reset",
-    "db:types": "supabase gen types typescript --local > src/lib/supabase/database.types.ts",
+    "db:types": "supabase gen types typescript --local --schema intellicare > src/lib/supabase/database.types.ts",
     "test:db": "node scripts/test-db.mjs"
   },
   "dependencies": {

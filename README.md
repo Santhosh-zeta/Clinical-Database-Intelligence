@@ -79,7 +79,8 @@ Open http://localhost:3000, click **Start free**, create an account and a worksp
    npx supabase link --project-ref <your-project-ref>
    npx supabase db push
    ```
-3. **Auth settings** (Supabase dashboard → Authentication → URL configuration): set *Site URL* to your Vercel domain and add `https://<your-domain>/auth/callback` to *Redirect URLs*. Optionally enable the Google provider.
+   Every IntelliCare table, function and type lives in its own Postgres schema, `intellicare`, so one Supabase project can host several apps side by side. The last migration adds `intellicare` to the Data API's exposed schemas without removing any others. If your project doesn't allow that from SQL, add it under *Project Settings → Data API → Exposed schemas*. Sign-in (`auth.users`) is shared by every app in the project, so IntelliCare only creates a profile for a user once they sign up or sign in here.
+3. **Auth settings** (Supabase dashboard → Authentication → URL configuration): set *Site URL* to your Vercel domain (in a shared project, leave the existing one) and add `https://<your-domain>/auth/callback` and `https://<your-domain>/auth/confirm` to *Redirect URLs*, keeping the entries other apps need. Optionally enable the Google provider.
 4. **Deploy to Vercel**: import the repository (framework preset: Next.js, root directory: repository root) and add the environment variables:
 
    | Variable | Value |
@@ -89,7 +90,7 @@ Open http://localhost:3000, click **Start free**, create an account and a worksp
    | `NEXT_PUBLIC_SITE_URL` | `https://<your-domain>` |
 
    Or use the Supabase integration from the Vercel Marketplace, which sets the Supabase variables for you.
-5. Open the site, sign up and create your workspace.
+5. Open the site, sign up and create your workspace. `/api/health` returns `{"ok":true}` when the app can reach its schema.
 
 No other services or secrets are required. Never expose a service-role key to the browser.
 
