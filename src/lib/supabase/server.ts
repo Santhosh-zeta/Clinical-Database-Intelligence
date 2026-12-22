@@ -1,6 +1,5 @@
 import 'server-only';
 import { createServerClient } from '@supabase/ssr';
-import { createClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 import type { Database } from './database.types';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/env';
@@ -20,11 +19,4 @@ export async function getServerSupabase() {
       },
     },
   });
-}
-
-/** Service-role client. Server-only; bypasses RLS, so use for narrowly-scoped admin tasks. */
-export function getServiceSupabase() {
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.SUPABASE_SECRET_KEY;
-  if (!key) return null;
-  return createClient<Database>(SUPABASE_URL, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }

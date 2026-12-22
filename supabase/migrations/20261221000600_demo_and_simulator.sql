@@ -22,12 +22,13 @@ volatile
 set search_path = ''
 as $$
 declare
-  drift numeric := case p_profile when 2 then least(p_step, 30) / 30.0 else 0 end; -- deteriorators drift over ~30 steps
-  base_hr numeric := 78 + 10 * p_profile + 45 * drift;
-  base_sbp numeric := 124 - 6 * p_profile - 40 * drift;
-  base_spo2 numeric := 98 - 1.2 * p_profile - 8 * drift;
-  base_temp numeric := 36.8 + 0.3 * p_profile + 1.6 * drift;
-  base_rr numeric := 15 + 2 * p_profile + 10 * drift;
+  -- deteriorators drift toward a NEWS2 of roughly 6-8 over ~30 readings; "watch" patients sit around 2-3
+  drift numeric := case p_profile when 2 then least(p_step, 30) / 30.0 * 0.95 else 0 end;
+  base_hr numeric := case p_profile when 0 then 78 when 1 then 88 else 84 + 30 * drift end;
+  base_sbp numeric := case p_profile when 0 then 124 when 1 then 116 else 120 - 24 * drift end;
+  base_spo2 numeric := case p_profile when 0 then 98 when 1 then 95.2 else 97 - 5 * drift end;
+  base_temp numeric := case p_profile when 0 then 36.8 when 1 then 37.4 else 37 + 1.3 * drift end;
+  base_rr numeric := case p_profile when 0 then 15 when 1 then 20 else 17 + 8 * drift end;
   a numeric := 0.35; -- pull toward baseline (temporal smoothing)
   v_hr numeric; v_sbp numeric; v_spo2 numeric; v_temp numeric; v_rr numeric;
 begin
@@ -162,10 +163,12 @@ begin
       from public.wards w2 where w2.organization_id = p_org order by w2.name offset (i % 5) limit 1
     returning id into adm;
     perform public.generate_invoice(adm);
-    update public.invoices set status = case when i % 3 = 0 then 'issued' else 'paid' end,
-           issued_at = now() - make_interval(days => i % 10), paid_at = case when i % 3 = 0 then null else now() - make_interval(days => i % 9) end,
-           due_at = now() + interval '14 days'
-     where admission_id = adm;
+    update public.invoices i2 set status = case when i % 3 = 0 then 'issued' else 'paid' end,
+           created_at = a2.discharged_at, issued_at = a2.discharged_at,
+           paid_at = case when i % 3 = 0 then null else least(now(), a2.discharged_at + make_interval(days => 1 + i % 3)) end,
+           due_at = a2.discharged_at + interval '14 days'
+      from public.admissions a2
+     where i2.admission_id = adm and a2.id = adm;
   end loop;
 
   -- Active admissions with six hours of observations each.
@@ -226,7 +229,11 @@ begin
     n_adm := n_adm + 1;
   end loop;
 
-  -- Older alerts are already dealt with; keep the latest hour live.
+  -- Older alerts are already dealt with; keep only the newest open alert of each kind per stay.
+  update public.alerts a set status = 'resolved', resolved_at = a.triggered_at + interval '12 minutes', resolved_by = uid,
+         acknowledged_by = uid, acknowledged_at = a.triggered_at + interval '4 minutes', resolution_note = 'Reviewed at bedside'
+   where a.organization_id = p_org and a.status = 'active'
+     and exists (select 1 from public.alerts b where b.admission_id = a.admission_id and b.alert_type = a.alert_type and b.triggered_at > a.triggered_at);
   update public.alerts set status = 'resolved', resolved_at = triggered_at + interval '12 minutes', resolved_by = uid,
          acknowledged_by = uid, acknowledged_at = triggered_at + interval '4 minutes', resolution_note = 'Reviewed at bedside'
    where organization_id = p_org and triggered_at < now() - interval '1 hour';

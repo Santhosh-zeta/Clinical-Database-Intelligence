@@ -39,7 +39,6 @@ export function LoginForm() {
     qc.removeQueries({ queryKey: ['session'] });
     toast.success('Welcome back');
     router.replace(next);
-    router.refresh();
   }
 
   return (

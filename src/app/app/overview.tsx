@@ -44,7 +44,7 @@ export function Overview() {
     <div className="animate-fade-in">
       <PageHeader
         eyebrow={org?.name}
-        title={`${greeting}${profile?.full_name ? `, ${profile.full_name.split(' ')[0]}` : ''}`}
+        title={`${greeting}${firstName(profile?.full_name) ? `, ${firstName(profile?.full_name)}` : ''}`}
         description="Here is what is happening across your hospital right now."
         actions={
           <>
@@ -244,6 +244,11 @@ const tooltipStyle = {
   color: 'var(--foreground)',
 };
 
+function firstName(name?: string | null) {
+  const parts = (name ?? '').split(/\s+/).filter((p) => p && !/^(dr|prof|mr|mrs|ms)\.?$/i.test(p));
+  return parts[0] ?? '';
+}
+
 function isStale(ts: string | null) {
   return !ts || Date.now() - new Date(ts).getTime() > 4 * 3600_000;
 }
@@ -337,10 +342,10 @@ function LiveAlerts({ orgId }: { orgId: string | null }) {
                   </div>
                   <SeverityBadge severity={a.severity} />
                 </div>
-                <div className="mt-2 flex items-center justify-between gap-2">
-                  <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
-                    <Clock className="size-3" /> {timeAgo(a.triggered_at)}
-                  </span>
+                <p className="mt-1 flex items-center gap-1 text-[11px] text-muted-foreground">
+                  <Clock className="size-3" /> {timeAgo(a.triggered_at)}
+                </p>
+                <div className="mt-2">
                   <AlertActions alert={a} compact />
                 </div>
               </li>

@@ -38,7 +38,6 @@ export function SignupForm() {
     if (error) return setError(error.message);
     if (data.session) {
       router.replace('/onboarding');
-      router.refresh();
     } else {
       setSentTo(email);
     }

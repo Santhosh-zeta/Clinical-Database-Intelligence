@@ -559,7 +559,10 @@ set search_path = ''
 as $$
 declare
   pat record;
-  bed record;
+  v_ward uuid;
+  v_ward_name text;
+  v_label text;
+  v_status public.bed_status;
   adm uuid;
 begin
   select * into pat from public.patients where id = p_patient;
@@ -572,10 +575,11 @@ begin
   end if;
 
   if p_bed is not null then
-    select b.*, w.name as ward_name into bed from public.beds b join public.wards w on w.id = b.ward_id
+    select b.ward_id, w.name, b.label, b.status into v_ward, v_ward_name, v_label, v_status
+      from public.beds b join public.wards w on w.id = b.ward_id
      where b.id = p_bed and b.organization_id = pat.organization_id for update of b;
     if not found then raise exception 'Bed not found' using errcode = 'P0002'; end if;
-    if bed.status <> 'available' then raise exception 'Bed % is not available', bed.label using errcode = '23505'; end if;
+    if v_status <> 'available' then raise exception 'Bed % is not available', v_label using errcode = '23505'; end if;
   end if;
 
   if p_attending is not null and not exists (
@@ -584,14 +588,14 @@ begin
   end if;
 
   insert into public.admissions (organization_id, patient_id, attending_id, ward_id, bed_id, reason, diagnosis, created_by)
-  values (pat.organization_id, p_patient, coalesce(p_attending, auth.uid()), bed.ward_id, p_bed, p_reason, p_diagnosis, auth.uid())
+  values (pat.organization_id, p_patient, coalesce(p_attending, auth.uid()), v_ward, p_bed, p_reason, p_diagnosis, auth.uid())
   returning id into adm;
 
   if p_bed is not null then
     update public.beds set status = 'occupied' where id = p_bed;
   end if;
 
-  perform public.log_patient_event(pat.organization_id, p_patient, adm, 'admission', 'Admitted' || coalesce(' to ' || bed.ward_name || ' · Bed ' || bed.label, ''),
+  perform public.log_patient_event(pat.organization_id, p_patient, adm, 'admission', 'Admitted' || coalesce(' to ' || v_ward_name || ' · Bed ' || v_label, ''),
     p_reason, jsonb_build_object('bed_id', p_bed));
   return adm;
 end;

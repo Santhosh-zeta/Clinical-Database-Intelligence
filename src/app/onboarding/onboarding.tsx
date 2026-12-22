@@ -84,7 +84,7 @@ export function Onboarding() {
     router.replace(invites.every((i) => i.role === 'patient') ? '/portal' : '/app');
   }
 
-  const firstName = session?.profile?.full_name?.split(' ')[0];
+  const firstName = (session?.profile?.full_name ?? '').split(/\s+/).find((p) => p && !/^(dr|prof|mr|mrs|ms)\.?$/i.test(p));
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-primary-soft/60 to-background">

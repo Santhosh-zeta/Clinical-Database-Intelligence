@@ -114,6 +114,14 @@ await test('admit_patient occupies a bed and blocks double-booking', async () =>
   assert.ok(again.error);
 });
 
+await test('admit_patient works without a bed', async () => {
+  const pid = must(await alice.client.from('patients').insert({ organization_id: orgA, full_name: 'No Bed', date_of_birth: '1990-02-02', gender: 'other' }).select('id').single()).id;
+  const adm = must(await alice.client.rpc('admit_patient', { p_patient: pid, p_bed: null, p_reason: 'Observation' }));
+  const row = must(await alice.client.from('admissions').select('bed_id, status').eq('id', adm).single());
+  assert.equal(row.bed_id, null);
+  assert.equal(row.status, 'active');
+});
+
 await test('NEWS2 pipeline: critical vitals raise EWS + threshold alerts and notify', async () => {
   must(await nina.client.from('vitals').insert({
     admission_id: admissionId, heart_rate: 138, systolic_bp: 86, diastolic_bp: 50, spo2: 89, temperature: 39.4, respiratory_rate: 28,

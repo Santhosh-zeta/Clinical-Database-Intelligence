@@ -1,12 +1,17 @@
 {
-  "name": "web",
-  "version": "0.1.0",
+  "name": "intellicare",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "db:start": "supabase start",
+    "db:reset": "supabase db reset",
+    "db:types": "supabase gen types typescript --local > src/lib/supabase/database.types.ts",
+    "test:db": "node scripts/test-db.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -35,5 +40,9 @@
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "description": "IntelliCare - clinical intelligence SaaS on Next.js, Vercel and Supabase",
+  "engines": {
+    "node": ">=22"
   }
 }
